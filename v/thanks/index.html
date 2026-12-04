@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<title>Your Vocabook is downloading — SATashkent</title>
+
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/nekst-semibold-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+
+<!-- ============================================================= -->
+<!--  CHANGEABLE CONFIG - /v/thanks/ (Vocabook thank-you page)     -->
+<!-- ============================================================= -->
+<script>
+  window.SITE_CONFIG = {
+    // The book. _headers serves it as an attachment, so it downloads
+    // instead of opening in the browser's PDF viewer.
+    bookFile: "/v/vocabook-3.pdf",
+    bookName: "Vocabook-3.0-SATashkent.pdf",
+
+    // Paid-course buttons. TODO: confirm both links.
+    coursesLink: "https://satashkent.uz",
+    telegramLink: "https://t.me/satashkent_admin",
+
+    // How long after load the download starts. Long enough for the page to
+    // paint first, so the visitor sees what is happening.
+    downloadDelayMs: 600,
+
+    offer: "vocabook",
+    gtmId: "GTM-WL46HXLT",
+    defaultSource: "direct",
+    tagDelayMs: 150
+  };
+
+  // Tag bootstrap - identical to the landing pages. Never define fbq here.
+  (function(){
+    var cfg = window.SITE_CONFIG;
+    window.dataLayer = window.dataLayer || [];
+    if(cfg.gtmId){ window.dataLayer.push({'gtm.start': new Date().getTime(), event:'gtm.js'}); }
+    var requested = false;
+    function inject(src){ var el = document.createElement('script'); el.async = true; el.src = src; document.head.appendChild(el); }
+    window.SAT_loadTags = function(){
+      if(requested) return; requested = true;
+      if(cfg.gtmId && cfg.gtmId.indexOf('GTM-') === 0) inject('https://www.googletagmanager.com/gtm.js?id=' + cfg.gtmId);
+    };
+    requestAnimationFrame(function(){ setTimeout(window.SAT_loadTags, cfg.tagDelayMs || 150); });
+    setTimeout(window.SAT_loadTags, 2500);
+  })();
+</script>
+
+<style>
+  @font-face{
+    font-family:'Nekst';font-style:normal;font-weight:600;font-display:swap;
+    src:url('/fonts/nekst-semibold-latin.woff2') format('woff2');
+  }
+  @font-face{
+    font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;
+    src:url('/fonts/outfit-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  /* Brand palette only. No gradients. Mid grey is never text. */
+  :root{
+    --ruby:#A22036;--ink:#262626;--ink-2:#4a4a4a;--rule:#B6B6B7;--grey:#E9E9E9;--white:#FFFFFF;
+    --display:'Nekst','Outfit',system-ui,sans-serif;--nav-h:56px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--white);color:var(--ink);
+    font-family:'Outfit',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+
+  nav{height:var(--nav-h);display:flex;align-items:center;justify-content:center}
+  .lockup{display:none;height:40px;width:auto}
+  .mark-only{display:block;height:32px;width:auto}
+  .lk-mark{fill:var(--ruby)}
+  .lk-word{fill:var(--ink)}
+  .lk-tag{fill:var(--ink);font-family:'Outfit',sans-serif;font-size:30px;font-weight:400}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;max-width:340px;min-height:56px;padding:15px 28px;
+    border-radius:999px;background:var(--ruby);color:var(--white);text-decoration:none;
+    font-family:var(--display);font-weight:600;font-size:18px;
+    transition:transform .18s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+  /* ---------- DOWNLOAD STATUS ---------- */
+  .done{padding-block:28px 44px;text-align:center}
+  .tick{
+    width:64px;height:64px;margin:0 auto 22px;border-radius:50%;background:var(--ruby);color:var(--white);
+    display:grid;place-items:center;
+  }
+  .tick svg{width:30px;height:30px}
+  h1{
+    font-family:var(--display);font-weight:600;
+    font-size:clamp(32px,8.6vw,56px);line-height:1.04;letter-spacing:-.02em;max-width:15ch;margin:0 auto;
+  }
+  .file{
+    display:flex;align-items:center;gap:14px;max-width:420px;margin:24px auto 0;padding:14px 16px;
+    background:var(--grey);border-radius:14px;text-align:left;
+  }
+  .file-ico{flex:0 0 auto;width:40px;height:48px;border-radius:6px;background:var(--ruby);color:var(--white);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.04em}
+  .file b{display:block;font-weight:600;font-size:15px;line-height:1.3;word-break:break-word}
+  .file span{font-size:13.5px;color:var(--ink-2)}
+  .retry{margin-top:18px;font-size:15px;color:var(--ink-2)}
+  .retry a{color:var(--ruby);font-weight:600}
+  .inapp{display:none;max-width:420px;margin:14px auto 0;padding:12px 14px;border:1.5px solid var(--ink);border-radius:12px;font-size:14.5px;text-align:left}
+  .inapp.show{display:block}
+  .next{margin-top:22px;font-size:15.5px;color:var(--ink-2);max-width:36ch;margin-left:auto;margin-right:auto}
+
+  /* ---------- COURSE OFFER ---------- */
+  .offer{background:var(--grey);padding:56px 0}
+  .kicker{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ruby)}
+  h2{
+    font-family:var(--display);font-weight:600;
+    font-size:clamp(28px,7.4vw,46px);line-height:1.05;letter-spacing:-.015em;max-width:17ch;margin-top:10px;
+  }
+  .lede{margin-top:14px;max-width:44ch;color:var(--ink-2);font-size:16.5px}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:32px;border-top:1px solid var(--rule)}
+  .stat{padding:20px 4px 18px;border-bottom:1px solid var(--rule)}
+  .stat:nth-child(odd){padding-right:14px;border-right:1px solid var(--rule)}
+  .stat:nth-child(even){padding-left:16px}
+  .stat b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(30px,8vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+  .stat b em{font-style:normal;color:var(--ruby)}
+  .stat span{display:block;margin-top:6px;font-size:13.5px;color:var(--ink-2);line-height:1.4}
+
+  .gets{display:grid;gap:12px;margin-top:32px}
+  .get{background:var(--white);border-radius:18px;padding:22px}
+  .get h3{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.2}
+  .get p{margin-top:8px;color:var(--ink-2);font-size:15.5px}
+  .get ul{list-style:none;margin-top:12px;display:grid;gap:6px}
+  .get li{position:relative;padding-left:18px;font-size:15px}
+  .get li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ruby)}
+  .get.feature{background:var(--ruby);color:var(--grey)}
+  .get.feature h3{color:var(--white)}
+  .get.feature p,.get.feature li{color:var(--grey)}
+  .get.feature li::before{background:var(--white)}
+  .tagline{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:999px;background:var(--white);color:var(--ruby);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+  .honest{margin-top:28px;padding-left:16px;border-left:3px solid var(--ruby);max-width:52ch;font-size:15.5px}
+  .honest b{font-weight:600}
+
+  .cta-row{display:grid;gap:12px;margin-top:32px}
+
+  footer{padding:28px 0 calc(96px + env(safe-area-inset-bottom));text-align:center}
+  .motto{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ruby)}
+  footer p{margin-top:8px;font-size:13px;color:var(--ink-2)}
+  footer a{color:inherit}
+
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:var(--white);border-top:1px solid var(--grey);
+    transform:translateY(110%);transition:transform .25s ease;
+  }
+  .sticky.show{transform:none}
+  .sticky .btn{max-width:none;min-height:52px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+
+  @media (min-width:760px){
+    :root{--nav-h:68px}
+    .wrap{padding:0 32px}
+    .lockup{display:block}
+    .mark-only{display:none}
+    .done{padding-block:48px 72px}
+    .offer{padding:88px 0}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .stat,.stat:nth-child(odd),.stat:nth-child(even){padding:22px 18px;border-right:1px solid var(--rule)}
+    .stat:first-child{padding-left:0}
+    .stat:last-child{border-right:0}
+    .gets{grid-template-columns:repeat(2,1fr);gap:16px}
+    .cta-row{display:flex;gap:14px}
+    .sticky{display:none}
+    footer{padding-bottom:32px}
+  }
+</style>
+</head>
+<body>
+
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WL46HXLT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<nav class="wrap" aria-label="SATashkent">
+  <a href="/v/" aria-label="Vocabook home" style="display:contents"><svg class="lockup" viewBox="0 0 666.03 118.95" role="img" aria-label="SATashkent — College Prep Community">
+    <path class="lk-mark" d="m81.45,66.08l-4.02-4.02-6.52,6.52-.99-3.76-5.49,1.45,2.36,8.94-3.77-1.02-1.49,5.48,8.95,2.43-2.77,2.75,4.01,4.03,6.56-6.52,1,3.75,5.49-1.46-2.38-8.93,3.77,1.01,1.48-5.49-8.93-2.4,2.76-2.76Zm-4.69,8.13l4.72,1.27-4.72,1.26,1.26,4.72-3.44-3.46-3.47,3.45,1.28-4.72-4.7-1.28,4.7-1.24-1.24-4.69,3.42,3.42,3.45-3.45-1.26,4.7Z"/>
+    <path class="lk-mark" d="m0,0v67.49l.03.66c.96,28.48,24.06,50.8,52.57,50.8s51.61-22.31,52.57-50.8l.04-1.02V0H0Zm97.05,67.03l-.03.84c-.39,11.55-5.18,22.34-13.5,30.4-8.33,8.07-19.31,12.52-30.92,12.52-7.66,0-15.05-1.94-21.59-5.58v-22.99h24.82v-24.82h16.94v.03h7.88v-24.82h16.4v34.42Zm-16.39-42.3h-7.88v24.79h-24.82v24.82h-24.82v25.28c-.49-.44-.98-.88-1.45-1.34-8.32-8.06-13.11-18.85-13.5-30.4l-.03-.91V8.15h88.9v16.58h-16.4Z"/>
+    <polygon class="lk-mark" points="15.25 41.64 15.25 49.52 32.19 49.52 32.19 66.46 40.07 66.46 40.07 49.52 40.07 41.64 32.19 41.64 15.25 41.64"/>
+    <path class="lk-mark" d="m40.07,30.21c0-3.02-2.45-5.47-5.47-5.47H15.25v7.88h49.64v-7.88h-19.35c-3.02,0-5.47,2.45-5.47,5.47Z"/>
+    <path class="lk-word" d="m179.38,8.13v9.39h-26.48c-3.61,0-5.62,2.41-5.62,4.98,0,2.17,1.36,4.41,4.25,5.14l19.5,4.65c8.19,2.01,11.88,8.35,11.88,14.45,0,7.62-5.46,15.17-15.81,15.17h-28.25v-9.39h27.84c3.77,0,5.94-2.81,5.94-5.54,0-2.24-1.52-4.73-4.57-5.46l-19.58-4.65c-8.02-1.93-11.56-8.19-11.56-14.13,0-7.38,5.3-14.6,15.41-14.6h27.04Z"/>
+    <path class="lk-word" d="m230.89,61.89l-5.3-12.92h-23.99l-5.22,12.92h-10.59l22.63-53.77h10.59l22.71,53.77h-10.83Zm-25.76-21.67h16.85l-8.51-20.7-8.34,20.7Z"/>
+    <path class="lk-word" d="m284.09,8.13v9.39h-18.7v44.38h-9.55V17.52h-18.7v-9.39h46.95Z"/>
+    <path class="lk-word" d="m324.69,61.89l-5.3-12.92h-23.99l-5.22,12.92h-10.59l22.63-53.77h10.59l22.71,53.77h-10.83Zm-25.76-21.67h16.85l-8.51-20.7-8.34,20.7Z"/>
+    <path class="lk-word" d="m381.66,8.13v9.39h-26.48c-3.61,0-5.62,2.41-5.62,4.98,0,2.17,1.36,4.41,4.25,5.14l19.5,4.65c8.19,2.01,11.88,8.35,11.88,14.45,0,7.62-5.46,15.17-15.81,15.17h-28.25v-9.39h27.84c3.77,0,5.94-2.81,5.94-5.54,0-2.24-1.53-4.73-4.58-5.46l-19.58-4.65c-8.02-1.93-11.56-8.19-11.56-14.13,0-7.38,5.3-14.6,15.41-14.6h27.04Z"/>
+    <path class="lk-word" d="m431.57,8.13h9.55v53.77h-9.55v-23.03h-28.09v23.03h-9.63V8.13h9.63v21.43h28.09V8.13Z"/>
+    <path class="lk-word" d="m488.46,29.71c7.3,0,10.67,3.69,10.67,10.67v21.51h-9.63v-19.58c0-2.41-1.21-3.45-3.61-3.45h-22.55v23.03h-9.63V8.13h9.63v21.59h14.69l11.56-21.59h10.59l-11.8,21.59h.08Z"/>
+    <path class="lk-word" d="m510.92,61.89V8.13h40.52v9.39h-30.9v12.28h27.93v9.07h-27.93v13.64h30.9v9.39h-40.52Z"/>
+    <path class="lk-word" d="m601.52,8.13h9.63v53.77h-9.63l-30.09-40.44v40.44h-9.63V8.13h11.24l28.49,37.96V8.13Z"/>
+    <path class="lk-word" d="m666.03,8.13v9.39h-18.7v44.38h-9.55V17.52h-18.7v-9.39h46.94Z"/>
+    <text class="lk-tag" transform="translate(136.93 102.04)">College Prep Community</text>
+  </svg>
+  <img class="mark-only" src="/mark.svg" alt="SATashkent" width="32" height="36">
+</a></nav>
+
+<main>
+<section class="wrap done" aria-live="polite">
+  <div class="tick" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <h1 id="status">Your Vocabook is downloading.</h1>
+  <div class="file">
+    <div class="file-ico" aria-hidden="true">PDF</div>
+    <div><b>Vocabook 3.0 — SATashkent</b><span>420 pages · 2.8 MB</span></div>
+  </div>
+  <p class="retry">Didn't start? <a href="/v/vocabook-3.pdf" download="Vocabook-3.0-SATashkent.pdf" id="retry">Download it again</a></p>
+  <p class="inapp" id="inapp">You're in an in-app browser, which may block downloads. Tap <b>•••</b> at the top and choose <b>Open in browser</b>, then tap “Download it again”.</p>
+  <p class="next">Start tonight with Set 1: 25 words, one passage, ten questions.</p>
+</section>
+
+<section class="offer" id="courses">
+  <div class="wrap">
+    <p class="kicker">SATashkent courses</p>
+    <h2>Words are one part of the SAT. We teach all of it.</h2>
+    <p class="lede">The largest college prep community in Central Asia. SAT and AP courses, with your university admissions run alongside you.</p>
+
+    <div class="stats">
+      <div class="stat"><b>10,000<em>+</em></b><span>students</span></div>
+      <div class="stat"><b>1480</b><span>student average score</span></div>
+      <div class="stat"><b>1590</b><span>best score</span></div>
+      <div class="stat"><b>270<em>+</em></b><span>graduates at top universities, 80+ in the Top 100</span></div>
+    </div>
+
+    <div class="gets">
+      <div class="get">
+        <h3>Small classes, real hours</h3>
+        <p>15 to 20 students per class. Six classes a week, two hours each.</p>
+      </div>
+      <div class="get">
+        <h3>Support teachers on call</h3>
+        <p>Separate support teachers for maths, English and admissions, so a question never waits for the next class.</p>
+      </div>
+      <div class="get feature">
+        <span class="tagline">Included, not upsold</span>
+        <h3>A $5,000 admissions programme inside every SAT course</h3>
+        <ul>
+          <li>Academic planning and your school list</li>
+          <li>Essay writing and review</li>
+          <li>Extracurricular strategy</li>
+          <li>Interview preparation and offer negotiation</li>
+        </ul>
+      </div>
+      <div class="get">
+        <h3>AP: a 5, or your money back</h3>
+        <p>We guarantee only what we can measure. That's why there's no SAT score or admission guarantee — and we say so.</p>
+      </div>
+    </div>
+
+    <p class="honest"><b>We don't sell ease.</b> Nobody gets there with a few hours of work. What you get is people who went through it themselves, guiding you the whole way.</p>
+
+    <div class="cta-row">
+      <a class="btn" href="#" data-course="site">See courses and prices</a>
+      <a class="btn btn-line" href="#" data-course="telegram">Ask us on Telegram</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="motto">You will never walk alone</p>
+  <p>© SATashkent · <a href="/v/">Back to Vocabook</a></p>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#" data-course="site">See SATashkent courses</a></div>
+
+<script>
+(function(){
+  var cfg = window.SITE_CONFIG || {};
+  var params = new URLSearchParams(location.search);
+  var source = (params.get('utm_source') || params.get('src') || cfg.defaultSource || 'direct')
+                 .toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40) || 'direct';
+  function push(o){ o.source = source; o.offer = cfg.offer || 'vocabook'; (window.dataLayer = window.dataLayer || []).push(o); }
+  push({event:'thanks_view'});
+
+  // ---- Download ----
+  // A programmatic click on an <a download> keeps the visitor on this page
+  // (iOS Safari shows its download sheet, Android downloads in the background).
+  // Once per session, so a reload doesn't save a second copy.
+  var retry = document.getElementById('retry');
+  retry.href = cfg.bookFile; retry.setAttribute('download', cfg.bookName);
+  function download(kind){
+    var a = document.createElement('a');
+    a.href = cfg.bookFile; a.download = cfg.bookName; a.rel = 'noopener';
+    a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
+    push({event: kind});
+  }
+  var key = 'vb_downloaded';
+  var already = false; try{ already = sessionStorage.getItem(key) === '1'; }catch(e){}
+  if(already){
+    document.getElementById('status').textContent = 'Your Vocabook is ready.';
+  } else {
+    setTimeout(function(){
+      download('download_start');
+      try{ sessionStorage.setItem(key, '1'); }catch(e){}
+    }, cfg.downloadDelayMs == null ? 600 : cfg.downloadDelayMs);
+  }
+  retry.addEventListener('click', function(ev){ ev.preventDefault(); download('download_retry'); });
+
+  // Instagram / Facebook in-app browsers often swallow downloads: say how to get out.
+  if(/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent)){
+    document.getElementById('inapp').classList.add('show');
+  }
+
+  // ---- Paid-course buttons ----
+  var links = { site: cfg.coursesLink, telegram: cfg.telegramLink };
+  document.querySelectorAll('[data-course]').forEach(function(el){
+    var k = el.getAttribute('data-course');
+    el.href = links[k]; el.target = '_blank'; el.rel = 'noopener';
+    el.addEventListener('click', function(){ push({event:'course_click', target:k}); });
+  });
+
+  // ---- Sticky course button, once the offer is on screen (mobile only via CSS) ----
+  var sticky = document.getElementById('sticky');
+  var offerSec = document.getElementById('courses');
+  var row = document.querySelector('.cta-row');
+  function onScroll(){
+    var inOffer = offerSec.getBoundingClientRect().top < window.innerHeight * .6;
+    var rowVisible = row.getBoundingClientRect().top < window.innerHeight && row.getBoundingClientRect().bottom > 0;
+    sticky.classList.toggle('show', inOffer && !rowVisible);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
