@@ -31,10 +31,6 @@
       "source": "/v/vocabook-3.pdf",
       "headers": [
         {
-          "key": "Content-Disposition",
-          "value": "attachment; filename=\"Vocabook-3.0-SATashkent.pdf\""
-        },
-        {
           "key": "Cache-Control",
           "value": "public, max-age=86400"
         }
