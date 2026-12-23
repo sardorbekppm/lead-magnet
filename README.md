@@ -20,11 +20,10 @@ Everything sits in the **CHANGEABLE CONFIG** block at the top of `index.html`.
 |---|---|
 | `index.html` | The whole site — page, popup, config, tracking, and the nav lockup (inlined SVG) |
 | `mark.svg` | Shield only — favicon and the popup logo |
-| `img/` | `lesson-math-12.jpg` — the hero thumbnail, phones only |
+| `img/` | `lesson-math-12.avif` — the hero thumbnail, phones only (`.jpg` is the fallback and the link-preview image) |
 | `logo.svg` | Full crest with the circular wordmark (kept, currently unused) |
-| `fonts/` | Self-hosted Source Serif 4 + Outfit, latin subset |
+| `fonts/` | Self-hosted Source Serif 4 + Outfit. `*-core` are cut to basic Latin and used here; `*-latin` are the wider originals to re-cut from |
 | `_headers` / `vercel.json` | Long-lived cache headers (Netlify / Vercel) |
-| `og-image.png` | **Optional** — add a 1200×630 image for link previews |
 
 ## Type system
 Y Combinator's pairing, self-hosted:
