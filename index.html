@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf8f3">
 
 <title>Free SAT course</title>
@@ -12,17 +12,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free SAT Course — English + Math | SATashkent">
 <meta property="og:description" content="26 lessons covering every SAT English and Math topic. Same mentors, same presentations as SATashkent's real classes. Completely free.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://satashkent.netlify.app/img/lesson-math-12.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <!-- Fonts are self-hosted (see fonts/ + @font-face below) so nothing render-blocking
      leaves this origin. crossorigin is required on font preloads even same-origin. -->
-<link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/source-serif-4-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preload" href="fonts/source-serif-4-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-italic-core.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com">
-<link rel="dns-prefetch" href="https://connect.facebook.net">
 
 <!-- ============================================================= -->
 <!--  CHANGEABLE CONFIG - edit these values, commit, redeploy       -->
@@ -52,18 +50,16 @@
     //         instead of a flash. Typical redirect lands right here.
     //   max - hard ceiling if GTM is slow. Conversion still wins over speed.
     redirectMinMs: 200,
-    redirectMaxWaitMs: 900,
-
-    // How long after first paint the tracking scripts load. They are kept off
-    // the critical path entirely; a CTA click loads them immediately anyway.
-    tagDelayMs: 150
+    redirectMaxWaitMs: 900
   };
 
   // ---- Tag bootstrap ----------------------------------------------------
   // GTM used to load in this <head> on the critical path, pulling ~1.7s of
   // requests before the page had settled. Here we only set up the dataLayer
-  // queue - safe to push to from the first millisecond - and defer gtm.js
-  // until after paint.
+  // queue - safe to push to from the first millisecond - and request gtm.js
+  // once the page's own fonts and hero image are in, so the two never compete
+  // for a slow phone's connection. A first touch or a CTA click loads it at
+  // once, and 2.5s is the ceiling if something of ours stalls.
   //
   // Meta and Telegram pixels are installed by GTM tags, not from this file.
   // Do not reintroduce a Meta Pixel stub here: the GTM tag's loader opens with
@@ -88,35 +84,37 @@
       if(cfg.gtmId && cfg.gtmId.indexOf('GTM-') === 0) inject('https://www.googletagmanager.com/gtm.js?id=' + cfg.gtmId);
     };
 
-    var delay = cfg.tagDelayMs == null ? 150 : cfg.tagDelayMs;
-    requestAnimationFrame(function(){ setTimeout(window.SAT_loadTags, delay); });
-    // Background tabs throttle rAF to a crawl, so guarantee a load regardless.
+    if(document.readyState === 'complete') window.SAT_loadTags();
+    else window.addEventListener('load', window.SAT_loadTags);
+    window.addEventListener('pointerdown', window.SAT_loadTags, {once:true, passive:true});
     setTimeout(window.SAT_loadTags, 2500);
   })();
 </script>
 
 <style>
-  /* Self-hosted variable fonts — the exact latin-subset woff2 files Google Fonts
-     serves, so rendering is identical. One file per family covers every weight. */
-  /* Y Combinator's pairing: Source Serif 4 for anything that speaks, Outfit
-     for anything that labels. The serif is the single 400 instance: the page
-     sets no other serif weight, and the weight-axis file is 51KB to this
-     one's 20KB (the full variable cut, with optical size, is 127KB). */
+  /* Self-hosted, cut to the characters this page can use (basic Latin, Uzbek
+     apostrophes, common punctuation). Need another character? Re-cut from the
+     *-latin.woff2 originals, or it falls back to a system font. */
+  /* Y Combinator's pairing: Source Serif 4 (400 only) for anything that speaks,
+     Outfit (400-800) for anything that labels. */
   @font-face{
     font-family:'Source Serif 4';font-style:normal;font-weight:400;font-display:swap;
-    src:url('fonts/source-serif-4-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    src:url('fonts/source-serif-4-core.woff2') format('woff2');
   }
   @font-face{
     font-family:'Source Serif 4';font-style:italic;font-weight:400;font-display:swap;
-    src:url('fonts/source-serif-4-italic-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    src:url('fonts/source-serif-4-italic-core.woff2') format('woff2');
   }
   @font-face{
-    font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;
-    src:url('fonts/outfit-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    font-family:'Outfit';font-style:normal;font-weight:400 800;font-display:swap;
+    src:url('fonts/outfit-core.woff2') format('woff2');
   }
+
+  /* Local stand-ins stretched to the web fonts' metrics, so the text takes the
+     same space before and after the swap and nothing below it jumps. */
+  @font-face{font-family:'Serif Stand-in';font-style:normal;src:local('Georgia');size-adjust:107.05%;ascent-override:96.77%;descent-override:31.29%;line-gap-override:0%}
+  @font-face{font-family:'Serif Stand-in';font-style:italic;src:local('Georgia Italic'),local('Georgia-Italic');size-adjust:96.65%;ascent-override:107.19%;descent-override:34.66%;line-gap-override:0%}
+  @font-face{font-family:'Sans Stand-in';src:local('Arial');size-adjust:98.07%;ascent-override:101.97%;descent-override:26.51%;line-gap-override:0%}
 
   :root{
     --red:#aa233b;
@@ -129,7 +127,7 @@
     --ink:#1a1512;
     --ink-2:#2e2721;
     --ink-3:#5f554c;
-    --ink-4:#a89d91;
+    --ink-4:#786d62;
     --border:#e9e1d4;
     --radius:16px;
     --radius-lg:22px;
@@ -139,7 +137,7 @@
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
     background:var(--bg);color:var(--ink);
-    font-family:'Outfit',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-family:'Outfit','Sans Stand-in',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;
   }
   .container{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
@@ -174,19 +172,19 @@
     padding:40px 0 72px;text-align:center;position:relative;
   }
   h1{
-    font-family:'Source Serif 4',Georgia,serif;
+    font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;
     font-weight:400;font-size:clamp(40px,9.2vw,86px);
     line-height:1.06;letter-spacing:-.018em;color:var(--ink);
-    max-width:22ch;margin:0 auto;animation:fadeUp .7s ease-out .15s backwards;
+    max-width:22ch;margin:0 auto;animation:riseIn .6s ease-out backwards;
   }
   h1 em{font-style:italic;color:var(--red)}
   h1 sup{font-size:.3em;font-style:normal;color:var(--ink-4);top:-1.4em;left:.12em}
   /* The aside under the headline, set small and italic like a printed note. */
   .fn{
     max-width:46ch;margin:clamp(26px,4.4vh,44px) auto 0;
-    font-family:'Source Serif 4',Georgia,serif;
+    font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;
     font-style:italic;font-size:clamp(15px,3.6vw,19px);line-height:1.5;
-    color:var(--ink-3);animation:fadeUp .7s ease-out .25s backwards;
+    color:var(--ink-3);animation:riseIn .6s ease-out backwards;
   }
   .fn .mark{font-style:normal;color:var(--ink-4);margin-right:.35em}
   .scroll-cue{
@@ -198,12 +196,12 @@
   @keyframes nudge{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,5px)}}
 
   /* ---------- BUTTONS ---------- */
-  .hero-cta-row{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:34px;animation:fadeUp .7s ease-out .4s backwards}
+  .hero-cta-row{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:34px;animation:riseIn .6s ease-out backwards}
   .btn-primary{
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
     width:100%;max-width:420px;background:var(--red);color:#fff;
     padding:16px 26px;border-radius:999px;text-decoration:none;
-    font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400;font-size:19px;
+    font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;font-style:italic;font-weight:400;font-size:19px;
     box-shadow:0 10px 24px -14px rgba(170,35,59,.7);
     transition:background .22s ease, transform .22s ease;
     border:none;cursor:pointer;min-height:54px;max-width:320px;
@@ -216,7 +214,7 @@
   .sec-head{text-align:center;margin-bottom:28px}
   .eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
   .sec-title{
-    font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-style:italic;
+    font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;font-weight:400;font-style:italic;
     font-size:clamp(28px,6.8vw,44px);line-height:1.14;letter-spacing:-.012em;
     color:var(--ink);max-width:640px;margin:0 auto;
   }
@@ -278,7 +276,7 @@
     background:radial-gradient(circle,rgba(255,255,255,.14) 0%,transparent 60%);pointer-events:none;
   }
   .final h2{
-    font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-style:italic;
+    font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;font-weight:400;font-style:italic;
     font-size:clamp(28px,7vw,46px);line-height:1.14;letter-spacing:-.012em;
     max-width:560px;margin:0 auto;position:relative;
   }
@@ -287,7 +285,7 @@
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
     width:100%;max-width:380px;background:#fff;color:var(--red);
     padding:16px 26px;border-radius:999px;text-decoration:none;margin-top:26px;
-    font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400;font-size:19px;
+    font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;font-style:italic;font-weight:400;font-size:19px;
     transition:transform .22s ease, box-shadow .22s ease;position:relative;min-height:54px;
   }
   .btn-light:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(0,0,0,.35)}
@@ -305,7 +303,7 @@
   .sticky-cta a{
     display:flex;align-items:center;justify-content:center;gap:9px;background:var(--red);color:#fff;width:100%;
     padding:15px;border-radius:999px;text-decoration:none;min-height:52px;
-    font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400;font-size:18px;
+    font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;font-style:italic;font-weight:400;font-size:18px;
     box-shadow:0 8px 24px -8px rgba(170,35,59,.55);cursor:pointer;
   }
 
@@ -329,19 +327,20 @@
     width:46px;height:46px;margin:0 auto 18px;border-radius:50%;
     border:3px solid var(--red-tint);border-top-color:var(--red);animation:spin .9s linear infinite;
   }
-  .modal-card h2{font-family:'Source Serif 4',Georgia,serif;font-weight:400;font-size:30px;letter-spacing:-.012em;margin-bottom:8px;color:var(--ink)}
+  .modal-card h2{font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;font-weight:400;font-size:30px;letter-spacing:-.012em;margin-bottom:8px;color:var(--ink)}
   .modal-card p{font-size:15px;color:var(--ink-3);line-height:1.55;margin-bottom:22px}
   .modal-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--red);color:#fff;
     text-decoration:none;padding:14px 24px;border-radius:999px;min-height:52px;width:100%;
-    font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400;font-size:18px;
+    font-family:'Source Serif 4','Serif Stand-in',Georgia,serif;font-style:italic;font-weight:400;font-size:18px;
     box-shadow:0 12px 30px -8px rgba(170,35,59,.5);
   }
   .modal-btn:focus-visible{outline:3px solid rgba(170,35,59,.4);outline-offset:3px}
   .modal-hint{margin-top:14px;font-size:12.5px;color:var(--ink-4)}
 
   /* ---------- ANIMATIONS ---------- */
-  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  /* Moves, never hides: the hero is readable on the very first paint. */
+  @keyframes riseIn{from{transform:translateY(12px)}to{transform:none}}
   @keyframes spin{to{transform:rotate(360deg)}}
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease}
   .reveal.in{opacity:1;transform:translateY(0)}
@@ -358,16 +357,12 @@
   @media (max-width:719px){
     .hero-shot{
       display:block;width:100%;max-width:340px;aspect-ratio:16/9;
-      margin:clamp(18px,3vh,30px) auto 0;border-radius:12px;
-      background:url('img/lesson-math-12.jpg') center/cover no-repeat;
+      margin:clamp(18px,3vh,30px) auto 0;border-radius:12px;overflow:hidden;
+      background:#8e1020;   /* the photo's own red, until it arrives */
       box-shadow:0 14px 34px -18px rgba(20,10,16,.5);
-      /* Same entrance as the headline and subheadline. The image sits between
-         them, so the two below it shift back a step to keep the cascade
-         running top to bottom; desktop, which has no image, keeps its own. */
-      animation:fadeUp .7s ease-out .25s backwards;
+      animation:riseIn .6s ease-out backwards;
     }
-    .fn{animation-delay:.35s}
-    .hero-cta-row{animation-delay:.45s}
+    .hero-shot img{display:block;width:100%;height:100%;object-fit:cover}
   }
 
   @media (min-width:720px){
@@ -426,10 +421,16 @@
   </div>
 </nav>
 
+<main>
 <section class="hero">
   <div class="container">
     <h1>The full SAT course,<br><em>now free.</em><sup>[1]</sup></h1>
-    <div class="hero-shot" role="img" aria-label="A lesson from the course: Math 12 — Circle Angles"></div>
+    <!-- Phones only. The first source hands wider screens a 1px blank, so they never download it. -->
+    <picture class="hero-shot">
+      <source media="(min-width:720px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+      <source type="image/avif" srcset="img/lesson-math-12.avif">
+      <img src="img/lesson-math-12.jpg" width="860" height="483" fetchpriority="high" alt="A lesson from the course: Math 12 — Circle Angles">
+    </picture>
     <p class="fn"><span class="mark">[1]</span>26 lessons covering every SAT English and Math topic — taught by the same SATashkent mentors whose students scored 1500+.</p>
 
     <div class="hero-cta-row">
@@ -519,6 +520,7 @@
     </div>
   </div>
 </section>
+</main>
 
 <div class="sticky-cta" id="stickyCta">
   <a href="#" data-cta>
@@ -530,7 +532,7 @@
 <!-- Thanks popup -->
 <div class="modal-overlay" id="thanksModal" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
   <div class="modal-card">
-    <img src="mark.svg" alt="SATashkent" class="modal-logo">
+    <img src="mark.svg" alt="SATashkent" class="modal-logo" loading="lazy" width="46" height="52">
     <div class="modal-ring" aria-hidden="true"></div>
     <h2 id="thanksTitle">Let's go! 🎉</h2>
     <p>Taking you to the full SAT course on YouTube — 11 English and 15 Math lessons, all free.</p>
