@@ -9,8 +9,9 @@
 
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/nekst-semibold-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-core.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://t.me">
 
 <!-- ============================================================= -->
 <!--  CHANGEABLE CONFIG - /v/thanks/ (Vocabook thank-you page)     -->
@@ -23,8 +24,7 @@
 
     offer: "vocabook",
     gtmId: "GTM-WL46HXLT",
-    defaultSource: "direct",
-    tagDelayMs: 150
+    defaultSource: "direct"
   };
 
   // Tag bootstrap - identical to the landing pages. Never define fbq here.
@@ -38,7 +38,9 @@
       if(requested) return; requested = true;
       if(cfg.gtmId && cfg.gtmId.indexOf('GTM-') === 0) inject('https://www.googletagmanager.com/gtm.js?id=' + cfg.gtmId);
     };
-    requestAnimationFrame(function(){ setTimeout(window.SAT_loadTags, cfg.tagDelayMs || 150); });
+    if(document.readyState === 'complete') window.SAT_loadTags();
+    else window.addEventListener('load', window.SAT_loadTags);
+    window.addEventListener('pointerdown', window.SAT_loadTags, {once:true, passive:true});
     setTimeout(window.SAT_loadTags, 2500);
   })();
 </script>
@@ -49,20 +51,23 @@
     src:url('/fonts/nekst-semibold-latin.woff2') format('woff2');
   }
   @font-face{
-    font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;
-    src:url('/fonts/outfit-latin.woff2') format('woff2');
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+    font-family:'Outfit';font-style:normal;font-weight:400 800;font-display:swap;
+    src:url('/fonts/outfit-core.woff2') format('woff2');
   }
+  /* Local stand-ins stretched to the web fonts' metrics, so nothing jumps when
+     the real fonts arrive. */
+  @font-face{font-family:'Nekst Stand-in';font-weight:600;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:101.46%;ascent-override:77.18%;descent-override:21.39%;line-gap-override:0%}
+  @font-face{font-family:'Sans Stand-in';src:local('Arial');size-adjust:100.39%;ascent-override:99.61%;descent-override:25.90%;line-gap-override:0%}
   /* Brand palette only. No gradients. Mid grey is never text. */
   :root{
     --ruby:#A22036;--ink:#262626;--ink-2:#4a4a4a;--rule:#B6B6B7;--grey:#E9E9E9;--white:#FFFFFF;
-    --display:'Nekst','Outfit',system-ui,sans-serif;--nav-h:56px;
+    --display:'Nekst','Nekst Stand-in','Outfit',system-ui,sans-serif;--nav-h:56px;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html{-webkit-text-size-adjust:100%}
   body{
     background:var(--white);color:var(--ink);
-    font-family:'Outfit',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    font-family:'Outfit','Sans Stand-in',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
     font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
   .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
@@ -144,7 +149,12 @@
     <path class="lk-word" d="m666.03,8.13v9.39h-18.7v44.38h-9.55V17.52h-18.7v-9.39h46.94Z"/>
     <text class="lk-tag" transform="translate(136.93 102.04)">College Prep Community</text>
   </svg>
-  <img class="mark-only" src="/mark.svg" alt="SATashkent" width="32" height="36">
+  <svg class="mark-only" viewBox="73.5 79.3 130.3 147.1" width="32" height="36" fill="#a22135" role="img" aria-label="SATashkent">
+  <path d="m173.88,161l-4.91-4.92-7.99,7.97-1.21-4.61-6.72,1.76,2.87,10.93-4.61-1.26-1.83,6.71,10.94,2.98-3.39,3.36,4.9,4.93,8.03-7.97,1.22,4.59,6.72-1.78-2.89-10.92,4.61,1.24,1.81-6.71-10.92-2.95,3.38-3.37Zm-5.74,9.93l5.77,1.56-5.77,1.53,1.53,5.78-4.21-4.24-4.25,4.22,1.57-5.77-5.75-1.57,5.75-1.51-1.5-5.73,4.18,4.19,4.22-4.21-1.55,5.75Z"/>
+  <path d="m74.35,80.07l-.09,82.54.04.81c1.14,34.84,29.35,62.16,64.23,62.2,34.88.04,63.16-27.22,64.37-62.06l.05-1.25.05-42.22v-9.64s.04-30.25.04-30.25l-128.68-.14Zm118.62,82.12l-.04,1.03c-.49,14.12-6.37,27.32-16.55,37.17-10.2,9.86-23.64,15.29-37.84,15.27-9.37-.01-18.41-2.39-26.4-6.85l.03-28.12,20.72.02h9.64s.01-9.63.01-9.63l.02-20.72,20.72.02v.04s9.64.01,9.64.01v-.04s.01-9.64.01-9.64l.02-20.68,20.05.02-.05,42.09Zm-19.99-51.76h-9.64s-.01,9.63-.01,9.63l-.02,20.68-20.72-.02h-9.64s-.01,9.63-.01,9.63l-.02,20.72-20.72-.02h-9.64s-.01,9.63-.01,9.63l-.02,21.27c-.6-.53-1.19-1.08-1.77-1.64-10.16-9.87-16.01-23.08-16.47-37.2l-.03-1.12.08-71.93,108.74.12-.02,20.28-20.06-.02Z"/>
+  <polygon points="92.95 131.02 92.94 140.66 113.66 140.68 113.63 161.4 123.27 161.41 123.3 140.69 123.31 131.05 113.67 131.04 92.95 131.02"/>
+  <path d="m123.32,117.07c0-3.7-2.99-6.7-6.69-6.7l-23.67-.03v9.64s30.35.03,30.35.03l30.36.03v-9.64s-23.65-.03-23.65-.03c-3.7,0-6.7,2.99-6.7,6.69Z"/>
+  </svg>
 </nav>
 
 <main>
