@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<title>Your Vocabook is downloading — SATashkent</title>
+<title>One step left — Vocabook | SATashkent</title>
 
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/nekst-semibold-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/vocabook-cover.avif" as="image" type="image/avif" fetchpriority="high">
 <link rel="preconnect" href="https://www.googletagmanager.com">
 
 <!-- ============================================================= -->
@@ -17,18 +18,13 @@
 <!-- ============================================================= -->
 <script>
   window.SITE_CONFIG = {
-    // The book. _headers serves it as an attachment, so it downloads
-    // instead of opening in the browser's PDF viewer.
-    bookFile: "/v/vocabook-3.pdf",
-    bookName: "Vocabook-3.0-SATashkent.pdf",
+    // The Telegram bot that hands over the book. `start=v` tells the bot which
+    // book the visitor came for, so keep it.
+    botLink: "https://t.me/librariesatashkent_bot?start=v",
 
-    // Paid-course buttons. TODO: confirm both links.
+    // Paid-course buttons.
     coursesLink: "https://satashkent.uz",
     telegramLink: "https://t.me/satashkent_admin",
-
-    // How long after load the download starts. Long enough for the page to
-    // paint first, so the visitor sees what is happening.
-    downloadDelayMs: 600,
 
     offer: "vocabook",
     gtmId: "GTM-WL46HXLT",
@@ -94,29 +90,16 @@
   .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
   .btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 
-  /* ---------- DOWNLOAD STATUS ---------- */
-  .done{padding-block:28px 44px;text-align:center}
-  .tick{
-    width:64px;height:64px;margin:0 auto 22px;border-radius:50%;background:var(--ruby);color:var(--white);
-    display:grid;place-items:center;
-  }
-  .tick svg{width:30px;height:30px}
+  /* ---------- LAST STEP: GET THE BOOK FROM THE BOT ---------- */
+  .done{padding-block:20px 44px;text-align:center}
+  .cover{display:block;width:min(42vw,24svh,200px);height:auto;margin:0 auto 24px;border-radius:8px;border:1px solid var(--grey)}
   h1{
     font-family:var(--display);font-weight:600;
     font-size:clamp(32px,8.6vw,56px);line-height:1.04;letter-spacing:-.02em;max-width:15ch;margin:0 auto;
   }
-  .file{
-    display:flex;align-items:center;gap:14px;max-width:420px;margin:24px auto 0;padding:14px 16px;
-    background:var(--grey);border-radius:14px;text-align:left;
-  }
-  .file-ico{flex:0 0 auto;width:40px;height:48px;border-radius:6px;background:var(--ruby);color:var(--white);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.04em}
-  .file b{display:block;font-weight:600;font-size:15px;line-height:1.3;word-break:break-word}
-  .file span{font-size:13.5px;color:var(--ink-2)}
-  .retry{margin-top:18px;font-size:15px;color:var(--ink-2)}
-  .retry a{color:var(--ruby);font-weight:600}
-  .inapp{display:none;max-width:420px;margin:14px auto 0;padding:12px 14px;border:1.5px solid var(--ink);border-radius:12px;font-size:14.5px;text-align:left}
-  .inapp.show{display:block}
-  .next{margin-top:22px;font-size:15.5px;color:var(--ink-2);max-width:36ch;margin-left:auto;margin-right:auto}
+  .how{margin:14px auto 24px;font-size:17px;color:var(--ink-2);max-width:32ch}
+  .done .btn svg{width:22px;height:22px;flex:0 0 auto}
+  .hint{margin:14px auto 0;font-size:14.5px;color:var(--ink-2);max-width:36ch}
 
   /* ---------- COURSE OFFER ---------- */
   .offer{background:var(--grey);padding:56px 0}
@@ -215,18 +198,18 @@
 </a></nav>
 
 <main>
-<section class="wrap done" aria-live="polite">
-  <div class="tick" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </div>
-  <h1 id="status">Your Vocabook is downloading.</h1>
-  <div class="file">
-    <div class="file-ico" aria-hidden="true">PDF</div>
-    <div><b>Vocabook 3.0 — SATashkent</b><span>420 pages · 2.8 MB</span></div>
-  </div>
-  <p class="retry">Didn't start? <a href="/v/vocabook-3.pdf" download="Vocabook-3.0-SATashkent.pdf" id="retry">Download it again</a></p>
-  <p class="inapp" id="inapp">You're in an in-app browser, which may block downloads. Tap <b>•••</b> at the top and choose <b>Open in browser</b>, then tap “Download it again”.</p>
-  <p class="next">Start tonight with Set 1: 25 words, one passage, ten questions.</p>
+<section class="wrap done">
+  <picture>
+    <source srcset="/img/vocabook-cover.avif" type="image/avif">
+    <img class="cover" src="/img/vocabook-cover.jpg" width="640" height="905" alt="Vocabook Version 3 cover" fetchpriority="high">
+  </picture>
+  <h1>One step left.</h1>
+  <p class="how">Tap the button below to get your free Vocabook in Telegram.</p>
+  <a class="btn" id="bot" href="https://t.me/librariesatashkent_bot?start=v">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5L18.100 6.200c.4-.4-.1-.6-.6-.2L6.200 13.100l-4.800-1.500c-1-.3-1-1 .2-1.500L20.500 2.800c.9-.3 1.700.2 1.400 1.500z"/></svg>
+    Get the book in Telegram
+  </a>
+  <p class="hint">When the bot opens, press <b>Start</b>.</p>
 </section>
 
 <section class="offer" id="courses">
@@ -293,34 +276,10 @@
   function push(o){ o.source = source; o.offer = cfg.offer || 'vocabook'; (window.dataLayer = window.dataLayer || []).push(o); }
   push({event:'thanks_view'});
 
-  // ---- Download ----
-  // A programmatic click on an <a download> keeps the visitor on this page
-  // (iOS Safari shows its download sheet, Android downloads in the background).
-  // Once per session, so a reload doesn't save a second copy.
-  var retry = document.getElementById('retry');
-  retry.href = cfg.bookFile; retry.setAttribute('download', cfg.bookName);
-  function download(kind){
-    var a = document.createElement('a');
-    a.href = cfg.bookFile; a.download = cfg.bookName; a.rel = 'noopener';
-    a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
-    push({event: kind});
-  }
-  var key = 'vb_downloaded';
-  var already = false; try{ already = sessionStorage.getItem(key) === '1'; }catch(e){}
-  if(already){
-    document.getElementById('status').textContent = 'Your Vocabook is ready.';
-  } else {
-    setTimeout(function(){
-      download('download_start');
-      try{ sessionStorage.setItem(key, '1'); }catch(e){}
-    }, cfg.downloadDelayMs == null ? 600 : cfg.downloadDelayMs);
-  }
-  retry.addEventListener('click', function(ev){ ev.preventDefault(); download('download_retry'); });
-
-  // Instagram / Facebook in-app browsers often swallow downloads: say how to get out.
-  if(/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent)){
-    document.getElementById('inapp').classList.add('show');
-  }
+  // ---- Book button: opens the bot, which sends the book ----
+  var bot = document.getElementById('bot');
+  if(cfg.botLink) bot.href = cfg.botLink;
+  bot.addEventListener('click', function(){ push({event:'bot_click'}); });
 
   // ---- Paid-course buttons ----
   var links = { site: cfg.coursesLink, telegram: cfg.telegramLink };
